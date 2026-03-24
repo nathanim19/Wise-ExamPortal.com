@@ -1,0 +1,195 @@
+/* Full-screen gradient background with floating shapes */
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #b4afb8, #9fa3ab);
+    overflow: hidden;
+}
+
+
+/* Floating background shapes */
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.2;
+    animation: float 20s infinite linear;
+}
+
+.shape1 {
+    width: 200px;
+    height: 200px;
+    background: #fff;
+    top: -50px;
+    left: -50px;
+    animation-duration: 25s;
+}
+
+.shape2 {
+    width: 150px;
+    height: 150px;
+    background: #ff6a00;
+    bottom: -50px;
+    right: -50px;
+    animation-duration: 20s;
+}
+
+.shape3 {
+    width: 100px;
+    height: 100px;
+    background: #00ffea;
+    top: 50%;
+    right: -30px;
+    animation-duration: 30s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-50px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(0) rotate(360deg);
+    }
+}
+
+
+/* Card container */
+
+.card {
+    position: relative;
+    z-index: 1;
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+}
+
+
+/* Heading */
+
+.card h2 {
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 28px;
+    animation: slideDown 1s ease;
+}
+
+
+/* Form group with floating label */
+
+.form-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group label {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0 5px;
+    color: #999;
+    font-size: 16px;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus+label,
+.form-group input:not(:placeholder-shown)+label {
+    top: -10px;
+    left: 10px;
+    color: #2575fc;
+    font-size: 12px;
+}
+
+
+/* Submit button */
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2575fc;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background: #6a11cb;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Message alert */
+
+.message {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+
+/* Responsive */
+
+@media screen and (max-width: 480px) {
+    .card {
+        margin: 50px 20px;
+        padding: 30px;
+    }
+    .card h2 {
+        font-size: 24px;
+    }
+    button {
+        font-size: 14px;
+        padding: 12px;
+    }
+}
+
+
+/* Animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

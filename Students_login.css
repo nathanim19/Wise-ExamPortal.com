@@ -1,0 +1,234 @@
+/* Import Google Fonts */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(270deg, #6a11cb, #2575fc, #ff6a00, #00ffea);
+    background-size: 800% 800%;
+    animation: gradientMove 20s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Animated gradient background */
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* Floating background shapes */
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: float 25s infinite linear;
+    z-index: 0;
+}
+
+.shape1 {
+    width: 200px;
+    height: 200px;
+    background: #fff;
+    top: -50px;
+    left: -50px;
+    animation-duration: 30s;
+}
+
+.shape2 {
+    width: 150px;
+    height: 150px;
+    background: #ff6a00;
+    bottom: -50px;
+    right: -50px;
+    animation-duration: 25s;
+}
+
+.shape3 {
+    width: 100px;
+    height: 100px;
+    background: #00ffea;
+    top: 50%;
+    right: -30px;
+    animation-duration: 35s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-60px) translateX(40px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(0) translateX(0) rotate(360deg);
+    }
+}
+
+
+/* Card container with gradient border and shadow */
+
+.card {
+    position: relative;
+    z-index: 1;
+    max-width: 400px;
+    width: 90%;
+    padding: 50px 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    border-image: linear-gradient(45deg, #6a11cb, #2575fc, #ff6a00, #00ffea) 1;
+}
+
+
+/* Heading */
+
+.card h2 {
+    margin-bottom: 35px;
+    color: #333;
+    font-size: 32px;
+    font-weight: 600;
+    animation: slideDown 1s ease;
+}
+
+
+/* Form input group with animated floating label */
+
+.form-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 16px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    outline: none;
+    transition: 0.4s ease;
+    background: #fff;
+}
+
+.form-group input:focus {
+    border-color: #2575fc;
+    box-shadow: 0 0 10px rgba(37, 117, 252, 0.5);
+}
+
+.form-group label {
+    position: absolute;
+    left: 14px;
+    top: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0 5px;
+    color: #999;
+    font-size: 16px;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.form-group input:focus+label,
+.form-group input:not(:placeholder-shown)+label {
+    top: -10px;
+    left: 10px;
+    color: #2575fc;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Login button with gradient hover effect */
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(45deg, #2575fc, #6a11cb);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background: linear-gradient(45deg, #ff6a00, #00ffea);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Message alert */
+
+.message {
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+/* Animations for card and text */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Responsive */
+
+@media screen and (max-width: 480px) {
+    .card {
+        padding: 40px 25px;
+    }
+    .card h2 {
+        font-size: 26px;
+    }
+    button {
+        font-size: 14px;
+        padding: 14px;
+    }
+}
